@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kalyra AI — Advanced multilingual voice assistant created by Kalyani Nemade. Supports Hindi, English, and Marathi." />
+  <title>Kalyra AI — Your Personal Voice Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+</head>
+<body>
+
+  <!-- Animated background particles -->
+  <div class="bg-particles" id="bgParticles"></div>
+
+  <!-- Main App -->
+  <div class="app-container">
+
+    <!-- ===== HEADER ===== -->
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-icon">K</div>
+        <div class="logo-text">
+          <span class="logo-name">Kalyra <span class="logo-ai">AI</span></span>
+          <span class="logo-tagline">by Kalyani Nemade</span>
+        </div>
+      </div>
+      <div class="header-controls">
+        <div class="lang-selector">
+          <button class="lang-btn active" data-lang="en-IN" id="langEN" title="English">EN</button>
+          <button class="lang-btn" data-lang="hi-IN" id="langHI" title="Hindi">HI</button>
+          <button class="lang-btn" data-lang="mr-IN" id="langMR" title="Marathi">MR</button>
+        </div>
+        <button class="icon-btn" id="settingsBtn" title="Settings" aria-label="Open Settings">⚙️</button>
+        <button class="icon-btn" id="clearBtn" title="Clear Chat" aria-label="Clear Chat">🗑️</button>
+      </div>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content">
+
+      <!-- Avatar + Orb Section -->
+      <div class="avatar-section">
+        <div class="orb-container" id="orbContainer">
+          <div class="orb-ring orb-ring-3"></div>
+          <div class="orb-ring orb-ring-2"></div>
+          <div class="orb-ring orb-ring-1"></div>
+          <div class="orb-core" id="orbCore">
+            <img src="kalyra-avatar.png" alt="Kalyra AI Avatar" class="avatar-img" id="avatarImg" onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='flex';" />
+            <div class="avatar-fallback" id="avatarFallback">K</div>
+          </div>
+        </div>
+        <div class="status-badge" id="statusBadge">
+          <div class="status-dot" id="statusDot"></div>
+          <span id="statusText">Say "Hey Kalyra" to begin</span>
+        </div>
+      </div>
+
+      <!-- Waveform Visualizer -->
+      <div class="waveform-container" id="waveformContainer">
+        <div class="wave-bar" style="--i:1"></div>
+        <div class="wave-bar" style="--i:2"></div>
+        <div class="wave-bar" style="--i:3"></div>
+        <div class="wave-bar" style="--i:4"></div>
+        <div class="wave-bar" style="--i:5"></div>
+        <div class="wave-bar" style="--i:6"></div>
+        <div class="wave-bar" style="--i:7"></div>
+        <div class="wave-bar" style="--i:8"></div>
+        <div class="wave-bar" style="--i:9"></div>
+        <div class="wave-bar" style="--i:10"></div>
+        <div class="wave-bar" style="--i:11"></div>
+        <div class="wave-bar" style="--i:12"></div>
+      </div>
+
+      <!-- Live Transcript -->
+      <div class="transcript-box glass-card" id="transcriptBox">
+        <div class="transcript-label">You said</div>
+        <div class="transcript-text" id="transcriptText">Waiting for your voice...</div>
+      </div>
+
+      <!-- AI Response -->
+      <div class="response-box glass-card" id="responseBox">
+        <div class="response-label">
+          <div class="response-dot"></div>
+          Kalyra says
+        </div>
+        <div class="response-text" id="responseText">Hello! I'm Kalyra AI, your personal assistant. Say "Hey Kalyra" to wake me up!</div>
+      </div>
+
+      <!-- Manual Input (fallback) -->
+      <div class="manual-input-area">
+        <div class="input-wrapper">
+          <input type="text" id="manualInput" class="manual-input" placeholder="Or type your message here..." aria-label="Type your message" />
+          <button class="send-btn" id="sendBtn" aria-label="Send message">
+            <span>Send</span>
+            <div class="send-icon">➤</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <button class="action-btn" id="micBtn" aria-label="Start listening">
+          <span class="action-icon">🎤</span>
+          <span class="action-label">Listen</span>
+        </button>
+        <button class="action-btn" id="stopBtn" aria-label="Stop speaking">
+          <span class="action-icon">⏹️</span>
+          <span class="action-label">Stop</span>
+        </button>
+        <button class="action-btn" id="wakeBtn" aria-label="Toggle wake word">
+          <span class="action-icon">👂</span>
+          <span class="action-label" id="wakeBtnLabel">Wake Word</span>
+        </button>
+        <button class="action-btn" id="visionBtn" aria-label="Open Vision">
+          <span class="action-icon">👁️</span>
+          <span class="action-label">Vision</span>
+        </button>
+        <button class="action-btn" id="docBtn" aria-label="Upload Document">
+          <span class="action-icon">📎</span>
+          <span class="action-label">Docs</span>
+        </button>
+      </div>
+
+    </main>
+
+    <!-- ===== CONVERSATION HISTORY ===== -->
+    <section class="history-section" id="historySection">
+      <div class="history-header">
+        <h2>Conversation History</h2>
+        <span class="history-count" id="historyCount">0 messages</span>
+      </div>
+      <div class="history-list" id="historyList">
+        <div class="history-empty">No conversation yet. Start talking to Kalyra!</div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ===== SETTINGS MODAL ===== -->
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h2>⚙️ Settings</h2>
+        <button class="modal-close" id="closeSettings" aria-label="Close settings">✕</button>
+      </div>
+      <div class="modal-body">
+
+        <div class="setting-group">
+          <label class="setting-label" for="apiKeyInput">
+            🔑 Groq API Key
+            <span class="setting-hint">(Free from groq.com)</span>
+          </label>
+          <div class="api-key-wrapper">
+            <input type="password" id="apiKeyInput" class="setting-input" placeholder="gsk_xxxxxxxxxxxxxxxxxxxx" aria-label="Groq API Key" />
+            <button class="toggle-key-btn" id="toggleKeyBtn" aria-label="Show/Hide key">👁️</button>
+          </div>
+          <a href="https://console.groq.com" target="_blank" class="get-key-link">
+            📎 Get your FREE API key at console.groq.com →
+          </a>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">🔊 Voice Settings</label>
+          <select id="voiceSelect" class="setting-input" aria-label="Select voice">
+            <option value="">Auto (based on language)</option>
+          </select>
+          <div class="voice-speed">
+            <label class="setting-sublabel" for="voiceSpeed">Speed: <span id="speedValue">1.0</span>x</label>
+            <input type="range" id="voiceSpeed" min="0.5" max="2" step="0.1" value="1.0" class="range-input" aria-label="Voice speed" />
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">🧠 AI Model</label>
+          <select id="modelSelect" class="setting-input" aria-label="Select AI model">
+            <option value="llama-3.3-70b-versatile">Llama 3.3 70B (Best Quality)</option>
+            <option value="llama3-8b-8192">Llama 3 8B (Faster)</option>
+            <option value="gemma2-9b-it">Gemma 2 9B (Alternative)</option>
+          </select>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">🌐 Language Mode</label>
+          <select id="langModeSelect" class="setting-input" aria-label="Language mode">
+            <option value="auto">Auto-detect</option>
+            <option value="en-IN">English (India)</option>
+            <option value="hi-IN">Hindi</option>
+            <option value="mr-IN">Marathi</option>
+          </select>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">👤 Your Name</label>
+          <input type="text" id="userNameInput" class="setting-input" placeholder="Kalyani" value="Kalyani" aria-label="Your name" />
+        </div>
+
+        <button class="save-btn" id="saveSettings">💾 Save Settings</button>
+        <div class="save-status" id="saveStatus"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== NOTES MODAL ===== -->
+  <div class="modal-overlay" id="notesModal">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h2>📝 My Notes</h2>
+        <button class="modal-close" id="closeNotes" aria-label="Close notes">✕</button>
+      </div>
+      <div class="modal-body">
+        <textarea id="notesArea" class="notes-textarea" placeholder="Your notes will appear here..." aria-label="Notes area"></textarea>
+        <button class="save-btn" id="saveNotes">💾 Save Notes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== VISION MODAL ===== -->
+  <div class="modal-overlay" id="visionModal">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h2>👁️ Kalyra Vision</h2>
+        <button class="modal-close" id="closeVision" aria-label="Close vision">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="camera-container" id="cameraContainer">
+          <video id="cameraVideo" autoplay playsinline></video>
+          <img id="capturedImage" style="display:none;" />
+          <canvas id="cameraCanvas" style="display:none;"></canvas>
+        </div>
+        <div class="action-buttons">
+          <button class="action-btn" id="startCameraBtn">📹 Start Camera</button>
+          <button class="action-btn" id="captureBtn" style="display:none;">📸 Capture</button>
+          <button class="action-btn" id="uploadImgBtn">📂 Upload Image</button>
+          <input type="file" id="imgUploadInput" accept="image/*" style="display:none;" />
+        </div>
+        <input type="text" id="visionPrompt" class="setting-input" placeholder="Ask something about this image..." />
+        <button class="save-btn" id="sendVisionBtn">🚀 Ask Kalyra</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DOCS MODAL ===== -->
+  <div class="modal-overlay" id="docsModal">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h2>📎 Document Reader</h2>
+        <button class="modal-close" id="closeDocs" aria-label="Close docs">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="setting-sublabel">Upload a text or markdown file. Kalyra will remember its contents for this session.</p>
+        <input type="file" id="docUploadInput" accept=".txt,.md,.csv,.json" class="setting-input" style="padding: 10px;" />
+        <div id="docStatus" class="save-status"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

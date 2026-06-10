@@ -1,0 +1,35 @@
+{
+  "name": "Kalyra AI",
+  "short_name": "Kalyra",
+  "description": "Advanced multilingual voice assistant by Kalyani Nemade",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#04040f",
+  "theme_color": "#7c3aed",
+  "orientation": "portrait-primary",
+  "lang": "en-IN",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {
+      "src": "kalyra-avatar.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "kalyra-avatar.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Talk to Kalyra",
+      "short_name": "Talk",
+      "description": "Start voice conversation",
+      "url": "./index.html?action=listen",
+      "icons": [{ "src": "kalyra-avatar.png", "sizes": "192x192" }]
+    }
+  ]
+}
